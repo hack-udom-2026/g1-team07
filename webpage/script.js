@@ -1,37 +1,35 @@
-const homework = [
-  "การบ้านวิชาคณิตศาสตร์",
-  "การบ้านวิชาภาษาไทย",
-  "การบ้านวิชาประวัติศาสตร์"
-];
-
 const list = document.getElementById("homework-list");
 const input = document.getElementById("new-homework");
 const addButton = document.getElementById("add-button");
 
-function render() {
+function render(items) {
   list.innerHTML = "";
 
-  homework.forEach((title, index) => {
+  items.forEach((item) => {
     const li = document.createElement("li");
 
     const text = document.createElement("span");
-    text.textContent = title;
+    text.textContent = item.title;
 
     const editButton = document.createElement("button");
     editButton.textContent = "แก้ไข";
     editButton.addEventListener("click", () => {
-      const newTitle = prompt("แก้ไขการบ้าน", title);
+      const newTitle = prompt("แก้ไขการบ้าน", item.title);
       if (newTitle && newTitle.trim()) {
-        homework[index] = newTitle.trim();
-        render();
+        fetch(`/api/items/${item.id}`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ title: newTitle.trim() })
+        }).then(loadItems);
       }
     });
 
     const deleteButton = document.createElement("button");
     deleteButton.textContent = "ลบ";
     deleteButton.addEventListener("click", () => {
-      homework.splice(index, 1);
-      render();
+      fetch(`/api/items/${item.id}`, {
+        method: "DELETE"
+      }).then(loadItems);
     });
 
     li.append(text, editButton, deleteButton);
@@ -39,12 +37,23 @@ function render() {
   });
 }
 
+function loadItems() {
+  fetch("/api/items")
+    .then((response) => response.json())
+    .then(render);
+}
+
 addButton.addEventListener("click", () => {
   const title = input.value.trim();
   if (title === "") return;
-  homework.push(title);
-  input.value = "";
-  render();
+  fetch("/api/items", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ title })
+  }).then(() => {
+    input.value = "";
+    loadItems();
+  });
 });
 
-render();
+loadItems();
