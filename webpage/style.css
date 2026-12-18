@@ -1,4 +1,166 @@
 /* CSS: หน้าตา สี ขนาด ตำแหน่ง */
+* {
+  box-sizing: border-box;
+}
+
 body {
   font-family: system-ui, sans-serif;
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(160deg, #021024 0%, #0d2f5e 55%, #1b5696 100%);
+  color: #102c4a;
+  position: relative;
+  overflow-x: hidden;
+}
+
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-repeat: no-repeat;
+}
+
+body::before {
+  background-image:
+    radial-gradient(2px 2px at 4% 8%, #bff0ff, transparent),
+    radial-gradient(2px 2px at 12% 18%, #5ec8ff, transparent),
+    radial-gradient(3px 3px at 20% 9%, #9ae6ff, transparent),
+    radial-gradient(2px 2px at 28% 22%, #7ee8ff, transparent),
+    radial-gradient(2px 2px at 36% 6%, #4fc3ff, transparent),
+    radial-gradient(3px 3px at 44% 19%, #b3ecff, transparent),
+    radial-gradient(2px 2px at 52% 11%, #5ec8ff, transparent),
+    radial-gradient(2px 2px at 60% 25%, #9ae6ff, transparent),
+    radial-gradient(3px 3px at 68% 7%, #7ee8ff, transparent),
+    radial-gradient(2px 2px at 76% 20%, #4fc3ff, transparent),
+    radial-gradient(2px 2px at 84% 12%, #b3ecff, transparent),
+    radial-gradient(3px 3px at 92% 23%, #bff0ff, transparent),
+    radial-gradient(2px 2px at 8% 38%, #9ae6ff, transparent),
+    radial-gradient(3px 3px at 16% 50%, #5ec8ff, transparent),
+    radial-gradient(2px 2px at 24% 42%, #b3ecff, transparent),
+    radial-gradient(2px 2px at 32% 58%, #7ee8ff, transparent),
+    radial-gradient(3px 3px at 40% 36%, #4fc3ff, transparent),
+    radial-gradient(2px 2px at 48% 52%, #9ae6ff, transparent),
+    radial-gradient(2px 2px at 56% 44%, #5ec8ff, transparent),
+    radial-gradient(3px 3px at 64% 60%, #bff0ff, transparent),
+    radial-gradient(2px 2px at 72% 40%, #7ee8ff, transparent),
+    radial-gradient(2px 2px at 80% 55%, #4fc3ff, transparent),
+    radial-gradient(3px 3px at 88% 47%, #9ae6ff, transparent),
+    radial-gradient(2px 2px at 96% 35%, #b3ecff, transparent),
+    radial-gradient(3px 3px at 6% 72%, #7ee8ff, transparent),
+    radial-gradient(2px 2px at 14% 84%, #bff0ff, transparent),
+    radial-gradient(2px 2px at 22% 68%, #5ec8ff, transparent),
+    radial-gradient(3px 3px at 30% 90%, #9ae6ff, transparent),
+    radial-gradient(2px 2px at 38% 74%, #4fc3ff, transparent),
+    radial-gradient(2px 2px at 46% 88%, #b3ecff, transparent),
+    radial-gradient(3px 3px at 54% 70%, #7ee8ff, transparent),
+    radial-gradient(2px 2px at 62% 92%, #5ec8ff, transparent),
+    radial-gradient(2px 2px at 70% 76%, #9ae6ff, transparent),
+    radial-gradient(3px 3px at 78% 88%, #bff0ff, transparent),
+    radial-gradient(2px 2px at 86% 70%, #4fc3ff, transparent),
+    radial-gradient(2px 2px at 94% 82%, #7ee8ff, transparent);
+  animation: twinkle 4s ease-in-out infinite alternate;
+}
+
+body::after {
+  background-image:
+    radial-gradient(4px 4px at 10% 28%, #7ee8ff, transparent),
+    radial-gradient(4px 4px at 34% 30%, #b3ecff, transparent),
+    radial-gradient(4px 4px at 58% 78%, #b3ecff, transparent),
+    radial-gradient(4px 4px at 82% 35%, #4fc3ff, transparent),
+    radial-gradient(4px 4px at 45% 66%, #9ae6ff, transparent),
+    radial-gradient(4px 4px at 25% 60%, #7ee8ff, transparent),
+    radial-gradient(4px 4px at 90% 62%, #bff0ff, transparent),
+    radial-gradient(4px 4px at 66% 16%, #9ae6ff, transparent);
+  animation: twinkle 3s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes twinkle {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.container {
+  position: relative;
+  max-width: 600px;
+  margin: 40px auto;
+  padding: 24px;
+  background: rgba(255, 255, 255, 0.96);
+  color: #102c4a;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(6, 30, 70, 0.35);
+}
+
+h1 {
+  margin-top: 0;
+  color: #0b3d7a;
+}
+
+.add-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.add-row input {
+  flex: 1;
+  padding: 10px;
+  font-size: 16px;
+  border: 1px solid #9ac9ee;
+  border-radius: 8px;
+}
+
+.add-row button {
+  padding: 10px 18px;
+  font-size: 16px;
+  color: #fff;
+  background: #1b6ca8;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+#homework-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+#homework-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  margin-bottom: 8px;
+  background: #e7f4ff;
+  color: #102c4a;
+  border-radius: 8px;
+}
+
+#homework-list li::before {
+  content: "✦";
+  color: #3b9fe0;
+}
+
+#homework-list li span {
+  flex: 1;
+}
+
+#homework-list li button {
+  padding: 4px 10px;
+  font-size: 13px;
+  color: #fff;
+  background: #1b6ca8;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+#homework-list li button:last-child {
+  background: #e0526a;
 }
